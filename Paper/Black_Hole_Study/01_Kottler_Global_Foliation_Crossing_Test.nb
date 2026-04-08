@@ -1,0 +1,123 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 14.3' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[      3753,        114]
+NotebookOptionsPosition[      2932,         96]
+NotebookOutlinePosition[      3246,        110]
+CellTagsIndexPosition[      3203,        107]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell["01 - Kottler Global Foliation: Crossing vs Asymptotic Stall", "Title",ExpressionUUID->"ed3311e5-1464-4efb-88ac-b0edf0849af1"],
+
+Cell["\<\
+Operational test for question 2: in Schwarzschild-de Sitter, does a regular \
+global foliation Theta cross horizons or stall at them?\
+\>", "Text",ExpressionUUID->"8b3485f9-e5ca-492c-897c-9eaee77fb47f"],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{
+   RowBox[{"f", "[", 
+    RowBox[{"r_", ",", "M_", ",", "H_"}], "]"}], ":=", 
+   RowBox[{"1", "-", 
+    FractionBox[
+     RowBox[{"2", " ", "M"}], "r"], "-", 
+    RowBox[{
+     SuperscriptBox["H", "2"], " ", 
+     SuperscriptBox["r", "2"]}]}]}],
+  HoldForm]], "Input",ExpressionUUID->"ce322379-7922-428f-802c-a3577c1e245f"],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{
+   RowBox[{"Theta", "\[Equal]", "T", "\[Equal]", 
+    RowBox[{"t", "+", 
+     RowBox[{"g", "[", "r", "]"}]}]}], "&&", 
+   RowBox[{
+    RowBox[{
+     SuperscriptBox["g", "\[Prime]",
+      MultilineFunction->None], "[", "r", "]"}], "\[Equal]", 
+    FractionBox[
+     SqrtBox[
+      RowBox[{"1", "-", 
+       RowBox[{"f", "[", 
+        RowBox[{"r", ",", "M", ",", "H"}], "]"}]}]], 
+     RowBox[{"f", "[", 
+      RowBox[{"r", ",", "M", ",", "H"}], "]"}]]}]}],
+  HoldForm]], "Input",ExpressionUUID->"35b9b376-9e7a-49a2-8158-8713492e349e"],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{"XTheta", "\[Equal]", 
+   RowBox[{"-", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"gInv", "[", 
+       RowBox[{"mu", ",", "nu"}], "]"}], " ", 
+      RowBox[{
+       SubscriptBox["\[PartialD]", 
+        RowBox[{"x", "[", "mu", "]"}]], "Theta"}], " ", 
+      RowBox[{
+       SubscriptBox["\[PartialD]", 
+        RowBox[{"x", "[", "nu", "]"}]], "Theta"}]}], ")"}]}], "\[Equal]", 
+   "1"}],
+  HoldForm]], "Input",ExpressionUUID->"6e18cfca-228c-47e0-9b77-929d8d4aa08f"],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{"ds2TR", "\[Equal]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"-", "f"}], " ", 
+     SuperscriptBox["dT", "2"]}], "+", 
+    RowBox[{"2", " ", 
+     SqrtBox[
+      RowBox[{"1", "-", "f"}]], " ", "dT", " ", "dr"}], "+", 
+    SuperscriptBox["dr", "2"], "+", 
+    RowBox[{
+     SuperscriptBox["r", "2"], " ", "dOmega2"}]}]}],
+  HoldForm]], "Input",ExpressionUUID->"f62b7ffc-18b3-4d62-a913-74f35016d59e"],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{"behavior", "\[Equal]", "\"\<A_crossing\>\""}],
+  HoldForm]], "Input",ExpressionUUID->"cd6499cb-8938-49c3-99fa-99a772a8ee01"]
+},
+FrontEndVersion->"14.3 for Linux x86 (64-bit) (July 8, 2025)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"c9116b29-1cb7-4cbf-ac58-74bc83224b0e"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[554, 20, 131, 0, 70, "Title",ExpressionUUID->"ed3311e5-1464-4efb-88ac-b0edf0849af1"],
+Cell[688, 22, 212, 3, 70, "Text",ExpressionUUID->"8b3485f9-e5ca-492c-897c-9eaee77fb47f"],
+Cell[903, 27, 357, 11, 70, "Input",ExpressionUUID->"ce322379-7922-428f-802c-a3577c1e245f"],
+Cell[1263, 40, 567, 17, 70, "Input",ExpressionUUID->"35b9b376-9e7a-49a2-8158-8713492e349e"],
+Cell[1833, 59, 501, 15, 70, "Input",ExpressionUUID->"6e18cfca-228c-47e0-9b77-929d8d4aa08f"],
+Cell[2337, 76, 430, 13, 70, "Input",ExpressionUUID->"f62b7ffc-18b3-4d62-a913-74f35016d59e"],
+Cell[2770, 91, 158, 3, 70, "Input",ExpressionUUID->"cd6499cb-8938-49c3-99fa-99a772a8ee01"]
+}
+]
+*)
+
+(* End of internal cache information *)

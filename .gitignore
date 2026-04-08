@@ -1,0 +1,10 @@
+/.lake
+/Paper/*.aux
+/Paper/*.bbl
+/Paper/*.blg
+/Paper/*.fdb_latexmk
+/Paper/*.fls
+/Paper/*.log
+/Paper/*.out
+/Paper/*.pdf
+!/Paper/Geometric_Vacuum_Selection_from_Constrained_Spacetime_Foliations.pdf

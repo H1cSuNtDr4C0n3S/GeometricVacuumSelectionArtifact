@@ -1,0 +1,1591 @@
+﻿% !TeX program = pdflatex
+% !TeX encoding = UTF-8
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\newtheorem{lemma}{Lemma}
+\usepackage[colorlinks=true, linkcolor=blue, citecolor=red]{hyperref} % Link colorati per navigazione
+\usepackage{physics} 
+% Gestione avanzata delle didascalie (riduce il font e mette il grassetto a "Figure 1")
+\usepackage[font=small, labelfont=bf]{caption} 
+
+% Permette di creare sotto-figure (immagini affiancate)
+\usepackage{subcaption}
+\usepackage{float}
+
+
+\title{Geometric Vacuum Selection from Constrained Spacetime Foliations}
+\author{Michael Spina}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We investigate a scalar-field framework for vacuum structure in General Relativity,
+in which the foliation defined by the gradient of a time-ordering field $\Theta$
+is subject to a non-local geometric constraint.
+The level sets $\Theta=\mathrm{const}$ define spacelike hypersurfaces interpreted as
+physical ``present'' leaves.
+The constraint fixes the asymptotic normalized average of the squared extrinsic curvature
+in the infrared limit to a constant scale $K_0^2$, enforced by a leafwise-constant
+Lagrange multiplier $\lambda(\Theta)$.
+
+We show that this non-local condition acts as a vacuum-selection principle:
+in the infrared limit it generically excludes the static Minkowski vacuum,
+compelling the ground state to be spontaneously curved.
+De Sitter spacetime emerges as a consistent asymptotic vacuum solution,
+with its expansion rate fixed by the geometric selection rule $H^2=K_0^2/3$.
+
+We further demonstrate that the infrared dominance of the constraint ensures compatibility
+with local gravitational physics.
+Standard Schwarzschild and post-Newtonian limits are recovered for local sources,
+as the constraint does not introduce unsuppressed local modifications of the gravitational dynamics.
+
+These results suggest that the observed late-time cosmic acceleration may reflect a global
+geometric property of the spacetime foliation--a resistance to staticity--rather than the presence
+of an additional dynamical dark energy degree of freedom.
+A supplementary minisuperspace check including barotropic matter shows that, under a hard
+implementation of the leafwise constraint, the selected homogeneous branch remains de Sitter
+($H^2=K_0^2/3$) while matter sources the leafwise multiplier $\lambda(\Theta)$ rather than an evolving
+$H(t)$. A dedicated supplementary \texttt{Cosmological\_Eras\_Study} pipeline then provides
+constructive proof-of-principle evidence that finite-domain closures can recover realistic era behavior:
+IR-suppressed and proxy-independent channels in radiation/matter tests, and a robust soft
+minisuperspace branch with LCDM-like matter$\to$de Sitter evolution.
+\end{abstract}
+
+\subsection*{Conventions}
+We work in natural units $c=\hbar=1$ adopting metric signature $(+,-,-,-)$.
+Our curvature conventions follow
+\begin{equation}
+{R^\rho}_{\sigma\mu\nu}=\partial_\mu \Gamma^\rho_{\nu\sigma}-\partial_\nu \Gamma^\rho_{\mu\sigma}
++\Gamma^\rho_{\mu\lambda}\Gamma^\lambda_{\nu\sigma}-\Gamma^\rho_{\nu\lambda}\Gamma^\lambda_{\mu\sigma},
+\qquad
+R_{\mu\nu}={R^\rho}_{\mu\rho\nu}.
+\end{equation}
+For the nonlocal functional we set the smoothing/window parameter to its default value $W=1$
+throughout (no variation with respect to $W$ is performed).
+
+\section{Motivation and scope}
+
+General Relativity provides an accurate local description of gravitational
+phenomena, yet it leaves the global structure of time and the selection of
+the vacuum largely unconstrained. In particular, both Minkowski and de
+Sitter spacetimes are admissible vacuum solutions, despite their radically
+different global properties. The observed accelerated expansion is therefore
+introduced phenomenologically through a cosmological constant, rather than
+emerging from a geometric principle.
+
+In this work we explore a minimal geometric extension of General Relativity
+based on a scalar field $\Theta$ whose timelike gradient defines a preferred
+foliation of spacetime. Preferred-foliation frameworks closely related in spirit 
+include Einstein--\AE{}ther and khronometric theories, where a timelike vector
+ (or scalar-defined) structure selects a preferred slicing while remaining
+ compatible with standard local tests in appropriate limits \cite{Jacobson2001,JacobsonMattingly2004,Blas2010,JacobsonLim2014}.
+ The level sets $\Theta=\mathrm{const}$ are interpreted
+as physical ``present'' hypersurfaces, providing a global time-ordering
+structure without affecting local causal relations or observer-dependent
+simultaneity.
+
+The central ingredient is a non-local geometric constraint acting on the
+foliation itself: the normalized average of the squared extrinsic curvature
+$K^2$ over a causally defined domain on each hypersurface is fixed to a
+constant value. This leafwise constraint selects the global vacuum geometry
+without introducing unsuppressed local modifications of the gravitational dynamics.
+
+We show that asymptotically flat Minkowski spacetime is not generically
+selected as an infrared vacuum, while de Sitter spacetime is admitted as a 
+consistent asymptotic solution,
+with its expansion rate fixed by the constraint. Local Schwarzschild and
+post-Newtonian physics are recovered, as the constraint is dominated by
+infrared scales.
+
+The purpose of this work is not to present a complete modified-gravity theory valid
+at all scales, nor a full cosmological model including perturbations and matter evolution.
+Rather, the framework is intended as a proof-of-principle demonstrating how a 
+non-local, foliation-based geometric constraint can act as an infrared vacuum-selection 
+mechanism within General Relativity.
+
+While the present manuscript focuses on the strict infrared vacuum-selection mechanism
+and its consistency with local GR limits, we also provide a dedicated supplementary
+pipeline (\texttt{Perturbative\_Spectrum\_Study}, scripts 00--15) that derives the quadratic kernel
+around isotropic backgrounds and evaluates ghost/gradient stability conditions in the
+tensor, vector and scalar (mixing) sectors, including the infrared suppression expected
+from the normalized-channel structure.
+A full BRST/Faddeev--Popov treatment establishing gauge independence of physical residues, a
+fundamental UV cutoff or UV completion, and a complete cosmological-perturbation
+phenomenology remain outside the scope of this work.
+
+\paragraph{Additional supplementary minisuperspace pipeline (barotropic matter)}
+We additionally provide a dedicated supplementary minisuperspace pipeline
+(\texttt{Paper/Barotropic\_Cosmology\_Study}) analyzing FRW cosmology with barotropic matter.
+It verifies that on the hard-constrained homogeneous branch (by ``hard-constrained implementation'' we mean
+a uniform enforcement of the infrared leafwise condition $Q(\theta)=K_0^2$ across all leaves
+in the homogeneous reduction, rather than a finite-domain/causal prescription)
+the constraint fixes $H^2=K_0^2/3$ while the matter sector is absorbed into a time-dependent leafwise multiplier
+$\lambda(\Theta)$, thereby motivating the finite-domain/causal formulation required for a realistic
+radiation/matter era.
+
+
+
+\section{Geometric setup}
+
+We consider a four-dimensional spacetime $(\mathcal{M},g_{\mu\nu})$ endowed
+with a scalar field $\Theta$. When the gradient $\nabla_\mu \Theta$ is
+timelike, the level sets $\Theta=\mathrm{const}$ define a foliation of
+spacetime by spacelike hypersurfaces $\Sigma_\Theta$. Scalar fields used to define
+preferred time functions and associated foliations in GR have been considered
+in earlier contexts; see e.g.\ \cite{Pi2005}.
+Throughout this work, we restrict attention to configurations satisfying this condition.
+
+The scalar invariant
+\begin{equation}
+X \equiv g^{\mu\nu}\partial_\mu\Theta\,\partial_\nu\Theta
+\end{equation}
+is assumed to be positive, ensuring that $\nabla_\mu\Theta$ is timelike.
+We then define the unit normal vector field to the foliation as
+\begin{equation}
+u_\mu \equiv \frac{\partial_\mu \Theta}{\sqrt{X}}.
+\end{equation}
+
+The induced metric on each hypersurface $\Sigma_\Theta$ is given by
+\begin{equation}
+h_{\mu\nu} \equiv g_{\mu\nu} - u_\mu u_\nu,
+\end{equation}
+which projects tensors onto directions tangent to the foliation. 
+We denote by $\gamma_{ij}$ the (positive-definite) induced three-metric on each leaf $\Sigma_\Theta$.
+Its determinant is $\gamma \equiv \det(\gamma_{ij})$, and the intrinsic volume element is
+$\sqrt{\gamma}\,d^3x$.
+The extrinsic curvature of the hypersurfaces is defined in the standard way as
+\begin{equation}
+K_{\mu\nu} \equiv h^\alpha_{\ \mu} h^\beta_{\ \nu} \nabla_\alpha u_\beta.
+\end{equation}
+
+A key scalar quantity in what follows is the squared extrinsic curvature,
+\begin{equation}
+K^2 \equiv K_{\mu\nu}K^{\mu\nu},
+\end{equation}
+which measures the curvature of the $\Theta=\mathrm{const}$ hypersurfaces
+within spacetime. Together with the Ricci scalar $R$ of the spacetime
+metric, these invariants will enter the action and the geometric constraint
+introduced in later sections.
+
+
+\section{Spherically symmetric sector}
+
+In order to analyze the geometric properties of the $\Theta$-foliation and
+to construct explicit examples, we consider a static, spherically symmetric
+spacetime. The metric is written in the form
+\begin{equation}
+ds^2 = A(r)\,dt^2 - B(r)\,dr^2 - r^2\left(d\vartheta^2 + \sin^2\vartheta\,d\varphi^2\right),
+\end{equation}
+where $A(r)$ and $B(r)$ are positive functions of the radial coordinate.
+
+For the scalar field we adopt the ansatz
+\begin{equation}
+\Theta(t,r) = t + \psi(r),
+\end{equation}
+which preserves spherical symmetry while allowing for nontrivial
+foliations tilted with respect to the static time coordinate. This form
+captures the most general $\Theta$ compatible with the symmetries of the
+metric.
+
+\subsection{Kinematic invariant}
+
+For the above ansatz, the kinetic scalar $X$ takes the form
+\begin{equation}
+X = \frac{1}{A(r)} - \frac{\psi'(r)^2}{B(r)}.
+\end{equation}
+The requirement that the foliation be spacelike implies $X>0$, which
+constrains the admissible profiles $\psi(r)$.
+
+\subsection{Curvature invariants}
+
+The Ricci scalar associated with the metric is given by
+\begin{equation}
+R = R[A(r),B(r)],
+\end{equation}
+where the explicit expression, though lengthy, depends only on the radial
+functions and their derivatives.
+
+The squared extrinsic curvature of the $\Theta=\mathrm{const}$ hypersurfaces
+can be written as
+\begin{equation}
+K^2 = K_{\mu\nu}K^{\mu\nu}
+     = K^2\big(A(r),B(r),\psi(r),\psi'(r),\psi''(r)\big).
+\end{equation}
+The explicit form is algebraically involved and will not be reproduced in
+full here. What is important for our purposes is its dependence on the
+radial coordinate through the functions $A(r)$, $B(r)$ and the foliation
+profile $\psi(r)$.
+
+These local expressions will enter the construction of the action and the
+leafwise geometric constraint discussed in the following sections.
+
+\section{Constrained action}
+
+\subsection{Local gravitational dynamics}
+
+We start from a local action consisting of the Einstein--Hilbert term and a
+minimal kinetic term for the scalar field $\Theta$,
+\begin{equation}
+S_{\mathrm{loc}} =
+\int d^4x \sqrt{-g}
+\left[
+\frac{1}{2\kappa}(R - 2\Lambda)
+- \frac{\alpha}{2} X
+\right],
+\end{equation}
+where $\kappa = 8\pi G$, $\Lambda$ is a cosmological constant and
+$X = g^{\mu\nu}\partial_\mu\Theta\,\partial_\nu\Theta$.
+We take the scalar field $\Theta$ to have dimensions of length (time in units $c=1$), so that 
+$\partial_\mu \Theta$ is dimensionless and the kinetic scalar $X$ is dimensionless. 
+Accordingly, the coupling constant $\alpha$ has dimensions $[L^{-4}]$.
+Although the local action includes a standard kinetic term for the scalar field $\Theta$, this term is
+not introduced to model an additional physical scalar degree of freedom. Rather, $\Theta$ plays the
+role of a geometric time-ordering field whose gradient defines the spacetime foliation on which the 
+non-local constraint acts. The kinetic term should therefore be understood as a regulator enforcing the 
+timelike character of $\nabla_\mu \Theta$ and the regularity of the foliation. In the infrared regime 
+of interest, the dynamics of $\Theta$ is dominated by the leafwise constraint, and the theory 
+approaches a non-propagating, cuscuton-like limit. A detailed analysis of the scalar mode content is
+left for future investigation.
+This local action is fully diffeomorphism invariant and does not introduce
+any preferred frame by itself.
+
+\paragraph{On the bare cosmological constant.}
+We keep $\Lambda$ explicit for generality. In the vacuum-selection discussion below we set the
+bare value to $\Lambda=0$, so that the de Sitter curvature scale arises from the leafwise constraint
+as a selection rule rather than being put in by hand.
+
+\subsection{Leafwise geometric constraint}
+
+The defining ingredient of the theory is a non-local geometric constraint
+acting on the foliation defined by $\Theta$. For each hypersurface
+$\Sigma_\Theta$ we consider a causally defined domain
+$D_\Theta \subset \Sigma_\Theta$, determined by the spacetime geometry and
+the foliation itself.
+
+Throughout this work, the causal domain $D_\Theta$ is defined as the
+maximal causally accessible region of the hypersurface $\Sigma_\Theta$,
+i.e.\ the largest connected subset of $\Sigma_\Theta$ whose points are
+mutually related by causal curves in the ambient spacetime geometry.
+This definition is intrinsic to the foliation and does not depend on the
+choice of any fiducial observer. In asymptotically flat spacetimes,
+$D_\Theta$ extends to spatial infinity, while in spacetimes with a
+quasi-local causal boundary (reducing to the cosmological horizon in symmetric
+de Sitter) the causal domain is bounded at finite radius,
+providing a finite and geometrically natural infrared cutoff.
+
+On each leaf we define the functionals
+\begin{equation}
+I_0[\Theta] \equiv \int_{D_\Theta} W\,\sqrt{\gamma}\, d^3x,
+\qquad
+I_1[\Theta] \equiv \int_{D_\Theta} W\,K^2 \sqrt{\gamma}\, d^3x,
+\end{equation}
+
+where $\gamma$ is the determinant of the induced three-metric $\gamma_{ij}$ on $\Sigma_\Theta$,
+and $W\ge 0$ is an optional smoothing/window weight (set to $W=1$ in this work). Then
+
+\begin{equation}
+\langle K^2\rangle_{D_\Theta} \equiv \frac{I_1[\Theta]}{I_0[\Theta]}.
+\end{equation}
+
+\paragraph{Causal IR domain prescription.}\mbox{}\par
+\textbf{(A) Maximum causally accessible volume.}
+The causal IR domain is defined leafwise and observer-independently:
+$D_\Theta\subset\Sigma_\Theta$ is the maximal connected component selected by
+mutual causal reachability in the ambient geometry. Here ``maximal'' means
+maximal under the causal relation allowed by the geometry on that leaf, not
+``maximal by looking at the full future history''.
+
+\textbf{(B) Teleology-free boundary prescription.}
+To avoid teleological ambiguity, $\partial D_\Theta$ is not identified with a
+global event horizon. We use a quasi-local causal boundary prescription
+(apparent/trapping horizon, or an equivalent operational reachability rule on
+the leaf) defined at finite time. In highly symmetric limits this finite
+prescription reproduces the standard de Sitter static-patch domain.
+
+\textbf{(C) No retro-causal dynamics.}
+The non-local term is leafwise by construction:
+$I_0[\Theta]$ and $I_1[\Theta]$ are evaluated on a single hypersurface
+$\Sigma_\Theta$, with no integration over future times. Its variation produces
+bulk plus boundary contributions on that same leaf and its boundary
+(\(\delta\chi_\Theta\)-type shape terms in the covariant representation).
+Therefore the mechanism is not teleological dynamics; it is an IR consistency
+condition that selects the admissible solution sector rather than an advanced
+signalling channel. Black-hole backgrounds are used only as non-trivial
+consistency checks in the supplementary analysis.
+
+The geometric constraint is imposed by requiring
+\begin{equation}
+\lim_{R\to\infty}\frac{\int_{D_\Theta(R)} K^2\sqrt{\gamma}\,d^3x}{\int_{D_\Theta(R)} \sqrt{\gamma}\,d^3x}=K_0^2,
+\label{eq:geom_cond}
+\end{equation}
+where $K_0$ is a fixed parameter setting the curvature scale of the foliation.
+Here, $D_\Theta(R)$ denotes a family of nested subdomains monotonically
+exhausting $D_\Theta$ as $R\to\infty$. In spacetimes where $D_\Theta$
+is itself bounded (e.g.\ by a quasi-local causal boundary reducing to the
+cosmological horizon in symmetric de Sitter), the limit is saturated
+at finite $R$ and the constraint is automatically well-defined without
+external regulators. Conceptually, the use of global (or nonlocal)
+constraints to control vacuum properties has precedents in unimodular
+formulations and vacuum-energy sequestering mechanisms
+\cite{Alvarez2016,KaloperPadilla2014}. The present constraint, however,
+acts on a foliation-dependent extrinsic-curvature functional rather than
+on the metric determinant or on matter-sector vacuum contributions.
+
+
+\subsection{Full action}
+
+The constraint is enforced through a leafwise-constant Lagrange multiplier $\lambda(\Theta)$
+that depends only on the value of the scalar field and is therefore constant
+on each hypersurface $\Sigma_\Theta$. The full action reads
+\begin{equation}
+S = S_{\mathrm{loc}}
++ \int d\Theta\, \lambda(\Theta)
+\left[
+I_1[\Theta] - K_0^2 I_0[\Theta]
+\right].
+\label{eq:lag_mult}
+\end{equation}
+
+With $[\Theta]=L$, the leafwise Lagrange multiplier $\lambda(\Theta)$ has dimensions $[L^{-2}]$, 
+ensuring that the non-local contribution to the action is dimensionless.
+Because $\lambda$ is not a local field but a function of $\Theta$ only, the
+constraint does not generate a pointwise equation $K^2(x)=K_0^2$. Instead,
+it acts globally on the geometry of each leaf, selecting admissible
+foliations without introducing unsuppressed local modifications of the
+gravitational dynamics. Boundary terms required for a well-defined variational
+principle can be made explicit by representing the causal domain through an
+indicator function and performing a covariant shape variation; the full
+covariant treatment is given in Appendix~\ref{app:covariant_variation}. The
+theorem-level variational backbone of this bulk+boundary structure is
+formalized in Lean (abstract leafwise functionals, exact ratio identities,
+shape-derived boundary terms, and the $\lambda$/metric/$\Theta$ channel
+packages), while the supplementary \texttt{Variational\_Derivation} pipeline
+(scripts 00--26) continues to provide longer symbolic expansions and
+independent numerical checks.
+
+\subsection{Covariant field equations and effective stress tensor}
+\label{sec:covariant_field_equations}
+
+For completeness, we write the full 4D Euler--Lagrange system generated by
+\eqref{eq:lag_mult}. The three channels are:
+
+\paragraph{Constraint channel (\(\lambda\)-variation).}
+For each leaf label \(\theta\),
+\begin{equation}
+\mathcal{C}[\theta]\equiv I_1[\theta]-K_0^2 I_0[\theta]=0.
+\label{eq:constraint_channel_general}
+\end{equation}
+
+\paragraph{Metric channel (\(g_{\mu\nu}\)-variation).}
+\begin{equation}
+G_{\mu\nu}+\Lambda g_{\mu\nu}
+=
+\kappa\Big(T^{(\Theta)}_{\mu\nu}+T^{\mathrm{NL}}_{\mu\nu}\Big),
+\label{eq:metric_channel_general}
+\end{equation}
+with
+\begin{equation}
+T^{(\Theta)}_{\mu\nu}
+=
+\alpha\!\left(\partial_\mu\Theta\,\partial_\nu\Theta
+-\frac12 g_{\mu\nu}X\right),
+\qquad
+X=g^{\rho\sigma}\partial_\rho\Theta\,\partial_\sigma\Theta,
+\label{eq:Ttheta_general}
+\end{equation}
+and non-local effective stress tensor
+\begin{equation}
+T^{\mathrm{NL}}_{\mu\nu}(x)
+\equiv
+-\frac{2}{\sqrt{-g(x)}}\int d\theta\,\lambda(\theta)\!
+\left[
+\frac{\delta I_1[\theta]}{\delta g^{\mu\nu}(x)}
+-K_0^2\frac{\delta I_0[\theta]}{\delta g^{\mu\nu}(x)}
+\right].
+\label{eq:Tnl_def_general}
+\end{equation}
+Using the bulk/boundary split of Appendix~\ref{app:covariant_variation},
+\begin{equation}
+T^{\mathrm{NL}}_{\mu\nu}
+=
+T^{\mathrm{NL,bulk}}_{\mu\nu}+T^{\mathrm{NL},\partial D}_{\mu\nu}.
+\label{eq:Tnl_split_general}
+\end{equation}
+For \(W=1\), the metric variation of the covariant leaf measure
+\\\(\mu=\sqrt{-g}\sqrt{X}\,\delta(\Theta-\theta)\) is
+\begin{equation}
+\delta\mu
+=
+-\frac12\,\mu\,h_{\rho\sigma}\,\delta g^{\rho\sigma},
+\qquad
+h_{\mu\nu}=g_{\mu\nu}-u_\mu u_\nu,
+\qquad
+u_\mu=\frac{\partial_\mu\Theta}{\sqrt{X}}.
+\label{eq:dmu_metric_general}
+\end{equation}
+Hence
+\begin{equation}
+\frac{\delta I_0^{\mathrm{bulk}}[\theta]}{\delta g^{\mu\nu}}
+=
+-\frac12\,\chi_\theta\,\mu\,h_{\mu\nu},
+\qquad
+\frac{\delta I_1^{\mathrm{bulk}}[\theta]}{\delta g^{\mu\nu}}
+=
+-\frac12\,\chi_\theta\,\mu\,K^2 h_{\mu\nu}
++\chi_\theta\,\mu\,\Pi^{(K^2)}_{\mu\nu},
+\label{eq:dI_bulk_metric_general}
+\end{equation}
+where \(\Pi^{(K^2)}_{\mu\nu}\) is the metric variational kernel of \(K^2\),
+defined by
+\begin{equation}
+\delta K^2
+=
+\Pi^{(K^2)}_{\mu\nu}\,\delta g^{\mu\nu}
++\Pi^{(K^2)}_{\Theta}\,\delta\Theta
++\nabla_\rho \mathcal{V}^\rho.
+\label{eq:deltaK2_kernel_general}
+\end{equation}
+Therefore the bulk non-local tensor is
+\begin{equation}
+T^{\mathrm{NL,bulk}}_{\mu\nu}
+=
+\int d\theta\,
+\lambda(\theta)\,\chi_\theta\,\mu\,
+\Big[
+(K^2-K_0^2)\,h_{\mu\nu}
+-2\,\Pi^{(K^2)}_{\mu\nu}
+\Big],
+\label{eq:Tnl_bulk_explicit_general}
+\end{equation}
+while \(T^{\mathrm{NL},\partial D}_{\mu\nu}\) is the corresponding
+distributional shape-derivative term generated by \(\delta\chi_\theta\).
+
+\paragraph{Scalar channel (\(\Theta\)-variation).}
+\begin{equation}
+\alpha\,\Box\Theta + \mathcal{J}_{\mathrm{NL}}=0,
+\label{eq:scalar_channel_general}
+\end{equation}
+with
+\begin{equation}
+\mathcal{J}_{\mathrm{NL}}(x)
+\equiv
+\frac{1}{\sqrt{-g(x)}}\int d\theta\,\lambda(\theta)\!
+\left[
+\frac{\delta I_1[\theta]}{\delta\Theta(x)}
+-K_0^2\frac{\delta I_0[\theta]}{\delta\Theta(x)}
+\right]
+=
+\mathcal{J}_{\mathrm{NL}}^{\mathrm{bulk}}+\mathcal{J}_{\mathrm{NL}}^{\partial D}.
+\label{eq:Jnl_def_general}
+\end{equation}
+
+Equations \eqref{eq:constraint_channel_general},
+\eqref{eq:metric_channel_general}, and \eqref{eq:scalar_channel_general}
+are the general metric-scalar field equations of the model. Their paper-facing
+residual/equation structure is formalized at theorem level in Lean. The fully
+expanded operators in the reduced \((A,B,\psi)\) proxy and the independent
+symbolic/numerical checks are provided in the supplementary
+\texttt{Variational\_Derivation} notebooks 10--11 and 16--26.
+
+\paragraph{de Sitter branch at \(\Lambda=0\).}
+On homogeneous FRW leaves one has \(Q=K^2=3H^2\), so the constraint channel
+\eqref{eq:constraint_channel_general} gives
+\(H^2=K_0^2/3\) directly. In the minisuperspace Euler--Lagrange system
+\((E_a,E_N,E_\lambda)\), the de Sitter branch satisfies all channels with
+\begin{equation}
+\lambda_0=\frac{K_0^2-\Lambda}{2K_0^2\kappa},
+\qquad
+\Lambda=0 \;\Longrightarrow\; \lambda_0=\frac{1}{2\kappa},
+\label{eq:lambda0_ds_general}
+\end{equation}
+This hard-branch multiplier value, together with the de Sitter channel-closure
+and no-drift package, is formalized at theorem level in Lean.
+Supplementary scripts 16, 18, and 19 remain supporting symbolic and numerical
+validation.
+
+\subsection{Variational structure and infrared dominance}
+
+The abstract Euler--Lagrange backbone associated with the non-local term in
+\eqref{eq:lag_mult} is formalized at theorem level in Lean and is summarized
+in covariant form in Appendix~\ref{app:covariant_variation}. The supplementary
+\texttt{Variational\_Derivation} pipeline (scripts 00--26) remains the source
+for longer symbolic expansions, FRW-specific notebook packaging, and
+independent numerical cross-checks. Here we summarize the structural features
+needed in the main text.
+
+Define the leafwise functionals
+\begin{align}
+I_0[\Theta] &\equiv \int_{D_\Theta} W\sqrt{\gamma}\,d^3x,
+\qquad
+I_1[\Theta] \equiv \int_{D_\Theta} W K^2\sqrt{\gamma}\,d^3x,
+\nonumber\\
+Q[\Theta] &\equiv \frac{I_1[\Theta]}{I_0[\Theta]}=\langle K^2\rangle_{D_\Theta}.
+\end{align}
+For an arbitrary first-order variation one has the exact ratio identity
+\begin{equation}
+\delta Q = \frac{I_0\,\delta I_1 - I_1\,\delta I_0}{I_0^2}.
+\label{eq:deltaQ_ratio}
+\end{equation}
+This formula underlies both the constraint channel and the metric/scalar Euler-Lagrange channels and is repeatedly used \linebreak[2]in the supplementary derivation.
+
+Crucially, when the domain $D_\Theta$ is treated as a \emph{geometrically defined} region, its variation contributes alongside the usual bulk variations. Writing schematically
+\begin{equation}
+\delta I_a = \delta I_a^{\rm bulk} + \delta I_a^{\partial D}\qquad (a=0,1),
+\end{equation}
+the induced boundary piece in the normalized channel is
+\begin{equation}
+\delta Q\big|_{\partial D}=\frac{b_1\,I_0 - b_0\,I_1}{I_0^2},
+\label{eq:deltaQ_boundary}
+\end{equation}
+where $b_0,b_1$ are the domain-shape (``injection'') densities associated with $I_0$ and $I_1$ on $\partial D_\Theta$. In the covariant formulation (supplementary scripts 23--26), this term arises from a shape derivative $\delta\chi_\Theta\sim \rho\,\delta(\partial D_\Theta)$ of the causal-domain indicator $\chi_\Theta$, i.e.\ it is not added by hand.
+
+Equation \eqref{eq:deltaQ_ratio} immediately implies infrared dominance in the normalized channel: for extensive variations $\delta I_a = \mathcal{O}(I_0)$ one has
+\begin{equation}
+\delta Q = \mathcal{O}\!\left(\frac{1}{I_0}\right),
+\end{equation}
+so the induced corrections to the local field equations are suppressed by inverse powers of the leafwise volume. In asymptotically flat configurations $I_0\sim L^3$ for a domain of linear size $L$, and the non-local corrections vanish locally as $L\to\infty$. In spacetimes with a quasi-local causal boundary (reducing to the cosmological horizon in symmetric de Sitter), $D_\Theta$ saturates at finite size, so the same mechanism naturally selects an infrared vacuum geometry while leaving local Schwarzschild/post-Newtonian physics unsuppressed at leading order.
+
+\section{Sanity checks and local GR recovery}
+
+\subsection{Schwarzschild test}
+
+As a first consistency check, we evaluate the curvature invariants for the
+Schwarzschild solution,
+\begin{equation}
+A(r)=1-\frac{2M}{r}, \qquad B(r)=\left(1-\frac{2M}{r}\right)^{-1}.
+\end{equation}
+The Ricci scalar vanishes identically,
+\begin{equation}
+R\big|_{\mathrm{Schw}} = 0,
+\end{equation}
+as expected for a vacuum solution of General Relativity. Crucially, the existence of this solution 
+is not obstructed by the leafwise constraint. 
+Since the geometric condition \eqref{eq:geom_cond} is defined as an asymptotic limit $R \to \infty$, 
+the contributions from local matter distributions or compact objects like black holes 
+are suppressed by the infinite volume of the integration domain. 
+Consequently, the theory does not introduce unsuppressed local modifications of the 
+gravitational dynamics. The recovery of standard weak-field and post-Newtonian behavior 
+in the presence of preferred-structure fields follows from this infrared dominance, 
+analogous to established results in Einstein--\AE{}ther theory; see e.g.\ \cite{JacobsonMattingly2004} 
+for explicit equivalence proofs
+
+
+\subsection{Static foliation limit}
+
+When the foliation coincides with constant-$t$ hypersurfaces
+($\psi=\mathrm{const}$), the scalar invariants reduce to
+\begin{align}
+X\big|_{\psi'=0} &= \frac{1}{A(r)}, \\
+K^2\big|_{\psi'=0} &= 0.
+\end{align}
+In this static limit, the extrinsic curvature of the $\Theta$-hypersurfaces vanishes
+identically. However, compatibility with General Relativity holds more generally. 
+For generic asymptotically flat foliations where $K^2$ may be non-vanishing near the source, 
+the contribution to the global average scales as the ratio of a finite strong-field volume 
+to the infinite integration volume.
+In the limit $R \to \infty$, local sources effectively represent measure-zero corrections 
+to the vacuum selection rule.
+This confirms that the global constraint acts purely as an infrared boundary condition, 
+leaving local astrophysical tests of gravity unaffected.
+The static identities above are also certified in the Lean artifact by
+the static-limit lemmas in \path{StaticSanityCheck/StaticLimit.lean}.
+
+\section{Vacuum selection from the leafwise constraint}
+
+\subsection{Minkowski spacetime}
+
+We now evaluate the leafwise geometric functional for Minkowski spacetime,
+written in static spherical coordinates,
+\begin{equation}
+A(r)=1, \qquad B(r)=1.
+\end{equation}
+For foliations of the form $\Theta=t+\psi(r)$ the kinetic invariant becomes
+\begin{equation}
+X = 1-\psi'(r)^2,
+\end{equation}
+so that the timelike condition requires $|\psi'(r)|<1$.
+
+For a linear tilt $\psi(r)=vr$, one finds
+\begin{equation}
+K^2(r)=\frac{2v^2}{r^2(1-v^2)},
+\end{equation}
+which is strictly positive but decays as $r^{-2}$ at large radius.
+
+\subsection{Infrared behaviour of the leafwise average}
+
+The leafwise constraint does not involve the pointwise value of $K^2(r)$,
+but its normalized average over a causally defined domain $D_\Theta$,
+\begin{equation}
+\langle K^2\rangle_{D_\Theta}
+=\frac{\int_{D_\Theta} W\,K^2\sqrt{\gamma}\,d^3x}
+{\int_{D_\Theta} W\,\sqrt{\gamma}\,d^3x}.
+\end{equation}
+
+In Minkowski spacetime, the induced volume element grows as
+$\sqrt{\gamma}\sim r^2$, while $K^2\sim r^{-2}$. As a consequence, the numerator
+scales linearly with the infrared cutoff, whereas the denominator grows
+cubically. In the infrared limit one therefore finds
+\begin{equation}
+\langle K^2\rangle_{D_\Theta} \xrightarrow{\mathrm{IR}} 0.
+\end{equation}
+In Lean, this infrared statement is certified by
+the Minkowski IR-limit theorem in
+\path{StaticSanityCheck/MinkowskiLinearTilt.lean}.
+
+% =========================
+% FIGURE 1 — Minkowski IR scaling
+% =========================
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.77\linewidth]{plot_1_minkowski_sensitivity.png}
+  \caption{Infrared behaviour of the leafwise average $\langle K^2\rangle$ in Minkowski spacetime with linear tilt. The numerical scaling confirms $\langle K^2\rangle \propto R_{\max}^{-2}$, implying a vanishing average extrinsic-curvature invariant in the infrared limit $R_{\max}\to\infty$.}
+  \label{fig:minkowski_ir_scaling}
+\end{figure}
+
+
+This result holds independently of the tilt parameter $v$ and reflects a
+purely geometric scaling property of asymptotically flat spacetime.
+% =========================
+% FIGURE 2 — Velocity (tilt) dependence
+% =========================
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.77\linewidth]{plot_2_velocity_dependence.png}
+  \caption{Dependence of $\langle K^2\rangle$ on the foliation tilt parameter $v$ in Minkowski spacetime (evaluated at finite infrared cutoffs). While the overall amplitude depends on $v$, the infrared decay with increasing $R_{\max}$ and the limit $\langle K^2\rangle\to 0$ are universal, supporting the generic exclusion of Minkowski as an infrared vacuum for $K_0^2>0$.}
+  \label{fig:minkowski_velocity_dependence}
+\end{figure}
+
+This infrared scaling mechanism is qualitatively reminiscent of other approaches 
+where large-scale (IR) effects can drive late-time acceleration without introducing a
+new local dark-energy field, albeit implemented here as a geometric selection rule 
+rather than as a dynamical nonlocal modification of the field equations \cite{KaloperPadilla2014}.
+Therefore, for generic asymptotically flat foliations whose extrinsic curvature decays at large radius,
+Minkowski spacetime cannot satisfy the leafwise constraint
+$\langle K^2 \rangle_{D_\Theta} = K_0^2$ for any $K_0^2 > 0$. This result follows from the 
+infrared scaling of the normalized average and is independent of the specific tilt parameters of the foliation.
+While special constant-mean-curvature or hyperboloidal slicings of flat spacetime may evade this argument
+by enforcing a non-vanishing extrinsic curvature through global boundary conditions, such configurations 
+require fine-tuned foliation choices and do not arise generically from the infrared-dominated causal domains 
+considered here. In this sense, Minkowski spacetime is not selected as a natural infrared vacuum by the
+leafwise geometric constraint.
+
+% =========================
+% FIGURE 3 — Convergence analysis 
+% =========================
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.77\linewidth]{plot_4_convergence_analysis.png}
+  \caption{Convergence of the Minkowski leafwise average $\langle K^2\rangle(R_{\max})$ toward its infrared limit (example shown for $v=0.5$). The plot illustrates that a genuinely infrared domain is required for robust convergence, motivating the interpretation of the constraint as an infrared boundary condition defined by quasi-local causal-boundary domains.}
+  \label{fig:minkowski_convergence}
+\end{figure}
+
+
+\subsection{de Sitter spacetime}
+
+We next consider de Sitter spacetime in the static patch,
+\begin{equation}
+A(r)=1-H^2 r^2, \qquad B(r)=\left(1-H^2 r^2\right)^{-1}.
+\end{equation}
+For the Painlev\'e--Gullstrand slicing,
+\begin{equation}
+\psi'(r)=\frac{Hr}{1-H^2 r^2},
+\end{equation}
+the kinetic invariant satisfies $X=1$, and the squared extrinsic curvature
+of the $\Theta$-hypersurfaces is constant,
+\begin{equation}
+K^2 = 3H^2.
+\end{equation}
+
+Since $K^2$ is constant on the entire causal domain of the static patch, its
+normalized leafwise average coincides with the local value,
+\begin{equation}
+\langle K^2\rangle_{D_\Theta} = 3H^2.
+\end{equation}
+This step is certified in Lean by
+the de Sitter PG average theorem in
+\path{StaticSanityCheck/DeSitterPG.lean}.
+
+It is worth noting that the causal domain of the de Sitter foliation
+is bounded by the quasi-local causal boundary, reducing in this symmetric
+de Sitter case to the cosmological horizon at $r=H^{-1}$, so that $D_\Theta$
+has finite volume. The infrared limit defining the constraint is therefore
+saturated at a finite, geometrically determined scale. This is in sharp
+contrast with the Minkowski case, where $D_\Theta$ extends to spatial
+infinity and the unbounded growth of the integration volume drives
+$\langle K^2\rangle$ to zero. The vacuum selection mechanism can thus be
+traced to this structural asymmetry: de Sitter spacetime possesses a
+natural causal scale at which the constraint is intrinsically satisfied,
+whereas Minkowski spacetime lacks any such scale.
+
+% =========================
+% FIGURE 4 — Hybrid transition
+% =========================
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.77\linewidth]{plot_3_hybrid_transition.png}
+  \caption{Hybrid toy model sensitivity: a Minkowski-like interior matched to a de Sitter exterior with transition radius $r_{\mathrm{trans}}$. The leafwise average $\langle K^2\rangle$ converges to the de Sitter value once the infrared domain extends well beyond the transition scale ($R_{\max}\gg r_{\mathrm{trans}}$), illustrating infrared dominance of the vacuum selection rule in inhomogeneous settings.}
+  \label{fig:hybrid_transition}
+\end{figure}
+
+The leafwise constraint therefore selects de Sitter spacetime as an
+admissible vacuum, with the expansion rate fixed by
+\begin{equation}
+H^2=\frac{K_0^2}{3}.
+\end{equation}
+In the Lean artifact, this selection rule is proved both in the direct
+de Sitter module and in an independent module obtained by substitution into
+the general \(K^2\) expression.
+This relation fixes the curvature scale of the \emph{asymptotic} vacuum geometry selected by the leafwise constraint. 
+Since the constraint is formally defined in the infinite-volume limit ($R \to \infty$), it does not impose a constant 
+Hubble rate during the dynamical history at finite causal volume, where standard General Relativity is recovered. 
+In the present case, the constancy of $K^2$ over the maximal causal domain ensures that the asymptotic average coincides 
+with the pointwise value, providing a robust realization of the selected vacuum. More generally, however, the constraint 
+requires only the global infrared average and does not enforce pointwise constancy of the extrinsic curvature.
+
+
+\subsection{Infrared dominance of the leafwise constraint}
+
+The leafwise constraint fixes only the normalized infrared average
+$\langle K^2\rangle_{D_\Theta}$, not the local value of $K^2$. Its effect is
+therefore controlled by the large-scale structure of the foliation rather than
+by local curvature near compact sources. In the following we show explicitly
+that, for physically relevant foliations, the induced geometry on the
+$\Theta=\mathrm{const}$ hypersurfaces remains locally Euclidean, ensuring
+full compatibility with standard Schwarzschild and post-Newtonian physics.
+The corresponding IR-suppression statement for compactly supported
+contributions is formalized in Lean as
+the compact-support IR-dominance theorem in
+\path{StaticSanityCheck/IRDominance.lean}.
+
+
+\begin{lemma}[Euclidean induced metric on the SdS--PG foliation]
+\label{lem:euclidean-sds-pg}
+Consider the static Schwarzschild--de Sitter line element
+\begin{equation}
+ds^2 = A(r)\,dt^2 - B(r)\,dr^2 - r^2 d\Omega^2,
+\qquad 
+A(r)=1-\frac{2M}{r}-H^2 r^2,
+\qquad \\
+B(r)=\frac{1}{A(r)}.
+\label{eq:sds-static}
+\end{equation}
+Let the foliation be defined by the scalar field
+\begin{equation}
+\Theta(t,r)=t+\psi(r),
+\label{eq:theta-foliation}
+\end{equation}
+and choose the Painlev\'e--Gullstrand--type slicing
+\begin{equation}
+\psi'(r)=\frac{\sqrt{\frac{2M}{r}+H^2 r^2}}{A(r)}.
+\label{eq:psi-prime-pg-sds}
+\end{equation}
+Then the metric induced on the hypersurfaces $\Sigma_\Theta:\ \Theta=\mathrm{const}$ is exactly Euclidean:
+\begin{equation}
+\gamma_{ij}\,dx^i dx^j = dr^2 + r^2 d\Omega^2,
+\qquad\text{hence}\qquad
+\sqrt{\gamma}=r^2\sin\theta.
+\label{eq:euclidean-induced}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On a hypersurface $\Theta=\mathrm{const}$ we have $d\Theta = dt+\psi'(r)\,dr=0$, hence
+\begin{equation}
+dt = -\psi'(r)\,dr.
+\label{eq:dt-on-leaf}
+\end{equation}
+Substituting \eqref{eq:dt-on-leaf} into \eqref{eq:sds-static}, the induced line element on $\Sigma_\Theta$ becomes
+\begin{equation}
+ds^2\big|_{\Sigma_\Theta}
+= \big(B(r)-A(r)\psi'(r)^2\big)\,dr^2 + r^2 d\Omega^2.
+\label{eq:induced-general}
+\end{equation}
+Using \eqref{eq:psi-prime-pg-sds} and $B=1/A$, we compute
+\begin{align}
+B(r)-A(r)\psi'(r)^2
+&= \frac{1}{A(r)} - A(r)\,\frac{\frac{2M}{r}+H^2 r^2}{A(r)^2}
+= \frac{1-\left(\frac{2M}{r}+H^2 r^2\right)}{A(r)}.
+\label{eq:key-computation-1}
+\end{align}
+Finally, since $A(r)=1-\frac{2M}{r}-H^2 r^2$, the numerator in \eqref{eq:key-computation-1} equals $A(r)$ and therefore
+\begin{equation}
+B(r)-A(r)\psi'(r)^2 = \frac{A(r)}{A(r)}=1.
+\label{eq:key-identity}
+\end{equation}
+Substituting \eqref{eq:key-identity} into \eqref{eq:induced-general} yields \eqref{eq:euclidean-induced}.
+\end{proof}
+
+As a consequence, the leafwise geometric constraint is dominated by the
+large-scale structure of the foliation, while local Schwarzschild and
+post-Newtonian physics remain unaffected. Compatibility with local gravity is
+thus established directly at the geometric level.
+
+\section{Covariance and preferred foliation backgrounds}
+
+The formalism is generally covariant at the level of the action, but
+backgrounds for which $\nabla_\mu\Theta$ is timelike naturally select a
+preferred foliation of spacetime. This mechanism is conceptually related to
+those appearing in Einstein--Æther theories \cite{Jacobson2001},
+Hořava--Lifshitz gravity \cite{Horava2009}, and khronometric models
+\cite{Blas2010}.
+
+Although the foliation is defined by the gradient of a scalar field, the
+present framework differs from khronometric and scalar Einstein--Æther
+theories in a crucial way. The field $\Theta$ is not introduced as an
+independent dynamical degree of freedom with its own kinetic couplings, but
+serves a purely geometric role in defining the hypersurfaces on which the
+global constraint acts. Related scalar-aether and khronometric constructions,
+used for comparison, are discussed for instance in \cite{JacobsonLim2014,Blas2024}.
+The scalar field $\Theta$ is not introduced as an independent propagating degree of freedom 
+describing new local physics. Instead, it serves a geometric role in defining the preferred foliation
+on which the global constraint acts. While a kinetic term is included in the local action, its role is to 
+ensure the timelike character and regularity of the foliation, rather than to introduce an additional 
+dynamical scalar mode in the infrared regime considered here.
+
+The breaking of local Lorentz symmetry is therefore spontaneous rather than
+fundamental. The action remains fully diffeomorphism invariant, while
+specific solutions dynamically single out a preferred time direction
+through the gradient of $\Theta$. In this sense, the preferred foliation does
+not represent a violation of covariance at the level of physical laws, but
+emerges as a property of the vacuum geometry selected by the leafwise
+constraint.
+
+\subsection{Homogeneous cosmology: minisuperspace consistency}
+
+As an internal consistency test of the constrained variational structure, one can reduce the theory to homogeneous FRW minisuperspace,
+\begin{equation}
+ds^2 = N(t)^2\,dt^2 - a(t)^2\,d\vec{x}^{\,2}.
+\end{equation}
+In this sector the extrinsic-curvature invariant takes the simple form
+\begin{equation}
+K^2 = 3\left(\frac{\dot{a}}{aN}\right)^2,
+\end{equation}
+and on a comoving ball one finds $I_1 = K^2 I_0$, hence $Q = I_1/I_0 = K^2$ identically. The leafwise constraint therefore yields the selection rule
+\begin{equation}
+H^2 \equiv \left(\frac{\dot{a}}{aN}\right)^2 = \frac{K_0^2}{3}.
+\label{eq:H_selection}
+\end{equation}
+The full minisuperspace Euler--Lagrange system (for $a$, $N$, $\lambda$) is
+consistent on the de Sitter branch, and the constraint propagates without
+drift. Moreover, the three minisuperspace equations satisfy an exact off-shell
+Noether/Bianchi-type identity reflecting time-reparametrization
+invariance,
+\begin{equation}
+E_a\,\dot{a} + E_N\,\dot{N} + E_\lambda\,\dot{\lambda}
+- \frac{d}{dt}(N E_N) - \frac{d}{dt}(\lambda E_\lambda) = 0,
+\label{eq:Noether_identity}
+\end{equation}
+which guarantees compatibility among the channels and structurally explains the
+observed constraint propagation. Together with the hard-branch value
+\eqref{eq:lambda0_ds_general}, these identities are formalized at theorem level
+in Lean; notebooks 15--20 of the supplementary
+\texttt{Variational\_Derivation} pipeline remain supporting symbolic and
+machine-precision validation.
+
+\subsubsection{Barotropic matter on the hard-constrained FRW branch}
+\label{sec:barotropic}
+
+As a further internal consistency check, we include an effective barotropic matter sector
+with equation of state $p=w\rho$ and energy density $\rho(a)=\rho_0 a^{-3(1+w)}$.
+In minisuperspace, the corresponding matter contribution is $-N a^3\rho(a)=-\rho_0 a^{-3w}N$.
+Working in the homogeneous reduction, the Lagrangian becomes
+\begin{equation*}
+L
+= -\frac{3a\dot a^2}{\kappa N} - \frac{\Lambda a^3 N}{\kappa}
++ \lambda(t)\left(\frac{3a\dot a^2}{N^2}-K_0^2 a^3\right)
+-\rho_0 a^{-3w}N,
+\end{equation*}
+where in minisuperspace one may identify $\Theta=t$ (up to reparametrization),
+so a leafwise function $\lambda(\Theta)$ is represented as $\lambda(t)$ while remaining constant on each leaf.
+
+On the hard-constrained homogeneous branch one has $Q=K^2$ identically, so the constraint channel yields
+\begin{equation*}
+H^2\equiv\left(\frac{\dot a}{aN}\right)^2=\frac{K_0^2}{3}.
+\end{equation*}
+The lapse channel instead fixes the leafwise multiplier; on the de Sitter branch ($H=\mathrm{const}$),
+\begin{equation*}
+\lambda(t)= -\frac{1}{2}\,\frac{-K_0^2+\Lambda+\kappa\rho_0\,e^{-3(1+w)Ht}}{K_0^2\kappa}
+\qquad
+\dot\lambda(t)=\frac{3H\rho_0(1+w)}{2K_0^2}\,e^{-3(1+w)Ht}
+\end{equation*}
+For $w=-1$ one recovers $\dot\lambda=0$, while for $w\neq -1$ matter is encoded in $\lambda(t)$ rather than
+in an evolving $H(t)$.
+This clarifies the limitation of the uniform hard-constrained implementation and motivates the finite-domain/causal
+formulation required to recover a realistic sequence of cosmological eras.
+
+\paragraph{Supplementary finite-domain closure.}
+\emph{Proof of principle.}
+The hard-constrained homogeneous reduction admits only the de Sitter branch,
+with matter absorbed into the leafwise multiplier.
+Motivated by the finite-domain causal formulation, the dedicated
+\texttt{Cosmological\allowbreak\_Eras\allowbreak\_Study} pipeline
+exhibits a soft closure of the normalized constraint channel that admits
+an evolving solution in the complete minisuperspace EOM:
+\[
+3H^2-K_0^2=\sigma/a^3,
+\qquad
+H^2(a)=K_0^2/3+\sigma/(3a^3).
+\]
+This is algebraically equivalent to an LCDM-like form,
+\[
+H^2 = H_0^2(\Omega_{m0}a^{-3}+\Omega_{\Lambda0}),
+\]
+with
+\[
+\Omega_{m0}=\sigma/(K_0^2+\sigma),
+\qquad
+\Omega_{\Lambda0}=K_0^2/(K_0^2+\sigma).
+\]
+The effective equation of state interpolates between matter-like/de Sitter-like behavior,
+\[
+w_\mathrm{eff}(a)=-1+\sigma/(\sigma+K_0^2a^3),
+\]
+and the branch remains robust under broad parameter scans while matching
+the standard matter--vacuum transition scale used as benchmark.
+
+This soft closure is an effective construction inspired by the
+finite-domain formulation and is not yet derived from the full domain
+dynamics. Its exact symbolic minisuperspace package is
+formalized at theorem level in Lean, including the LCDM-like rewrite, the
+closed-form \(w_\mathrm{eff}(a)\), the complete soft
+minisuperspace-EOM witness, and the hard/soft bridge fixing the
+transition anchor. Broad parameter scans, benchmark transition matching,
+and the appendix-ready aggregation remain supplementary external
+support. For direct traceability of that external support, see scripts
+05 and 10, together with the section-closure artifact (test 11), in the
+\texttt{Cosmological\allowbreak\_Eras\allowbreak\_Study} pipeline.
+
+\subsection{Perturbative spectrum (summary of supplementary results)}
+\label{sec:perturbative_spectrum}
+
+Dedicated supplementary pipeline \texttt{Perturbative\_Spectrum\_Study\allowbreak\ scripts 00--15}
+analyzes the quadratic perturbative kernel around isotropic FRW/de~Sitter backgrounds.
+The kernel is decomposed in Barnes--Rivers spin projectors, yielding separate
+spin-2 (tensor), spin-1 (vector), and a coupled spin-0 (scalar) block.
+
+In the tensor sector the quadratic action takes the standard form
+\begin{equation}
+S_T^{(2)}\sim\int a^3\!\left(G_T \dot{h}^2 - F_T \frac{(\nabla h)^2}{a^2}\right),
+\end{equation}
+so ghost/gradient stability requires $G_T>0$ and $F_T>0$, with
+$c_T^2=F_T/G_T$ approaching the GR value as non-local corrections scale as $1/I_0$.
+Analogously, in the vector sector one finds $c_V^2=g_1\slash c_1$ with positivity conditions
+entirely parallel to the tensor case.
+
+The scalar sector is described by a $2\times2$ kinetic matrix $K_s$ and gradient matrix
+$G_s$, so UV stability reduces to positive definiteness of $K_s$ and positivity of the
+eigenvalues of $K_s^{-1}G_s$ (including mixing). On the constrained FRW branch,
+the linear scalar channel is frozen in cosmic gauge, consistently with the minisuperspace
+structure and with the interpretation of $\Theta$ as a geometric time-ordering field
+rather than an additional propagating infrared degree of freedom.
+
+The theorem-level symbolic core of this perturbative package is
+formalized in Lean: the exact normalized second-variation identities, the
+first-principles quadratic non-local kernel, the Barnes--Rivers decomposition
+and isotropic inversion layer, the frozen-scalar reduction, the explicit
+coefficient map, and the tensor/vector/scalar dispersion algebra.
+
+Across all channels, non-local contributions to the quadratic coefficients are
+infrared-suppressed (scaling as $I_0^{-1}$) and the dispersion relations match
+the expected UV limits. Complete notebook-side derivations and explicit
+gauge-fixed coefficient dumps remain supplementary symbolic support, while
+numerical spot-checks and EFT-proxy diagnostics remain external computational
+evidence. The normalized-channel second-variation identities are summarized in
+Appendix~\ref{app:secondvar} and the isotropic spin-projector inversion in
+Appendix~\ref{app:BR}.
+
+\section{Computational details}
+
+Symbolic computations underlying the results of this work were performed
+using \textit{Wolfram Mathematica}~v.~14.3.
+Additional numerical analyses and consistency checks of the infrared scaling
+behaviour were carried out using Python-based routines.
+The calculations are organized in a sequence of notebooks implementing
+independent checks of the geometric invariants, the local action, and the
+evaluation of the leafwise constraint in symmetric settings:
+
+\begin{enumerate}
+\item \texttt{00\_Setup\_Assumptions.nb} - Global assumptions and symbol definitions.
+\item \texttt{01\_Invariants\_X\_K2\_R.nb} - Computation of $X$, $K^2$, and $R$ from the metric ansatz.
+\item \texttt{02\_Action\_Lagrangian.nb} - Construction of the local
+four-dimensional Lagrangian and of the leafwise constraint functional.
+\item \texttt{03\_Leff\_Radial\_Reduction.nb} - Angular integration and construction of the
+radial kernels entering the leafwise averages.
+\item \texttt{04\_SanityChecks.nb} - Verification of limiting cases (Schwarzschild, $\psi'=0$).
+\item \texttt{05\_Test\_Minkowski.nb} - Evaluation of the leafwise average in Minkowski spacetime
+and analysis of its infrared behaviour.
+\item \texttt{06\_Test\_deSitter.nb} - Verification that de Sitter spacetime satisfies the
+leafwise constraint through a cosmological (Painlev\'e--Gullstrand) slicing.
+\item \texttt{07\_Domain\_sensitivity\_calculations.py} - In addition to symbolic checks, quantitative
+sensitivity analyses were performed (using Python/SciPy) to verify the asymptotic scaling behavior of
+$\langle K^2 \rangle$ and the convergence rate of the integrals in the limit $R \to \infty$.
+\end{enumerate}
+An additional notebook, \texttt{GR\_Spherical\_Foliation\_K2\_R.nb}, provides an
+independent derivation of the geometric invariants through explicit
+construction of the Christoffel symbols, Riemann tensor, and extrinsic
+curvature tensor $K_{\mu\nu}$.
+
+The notebooks are provided as supplementary material.
+
+In addition, a dedicated supplementary pipeline
+(\texttt{Variational\_Derivation}) provides the longer symbolic
+derivations, explicit boundary/shape-term expansions, covariant
+causal-domain packaging, and independent reproducibility logs for the
+non-local variational structure, organized as scripts 00--26 with mandatory
+checks. The theorem-level non-FRW variational backbone cited in the main text
+is formalized in Lean; the pipeline remains supplementary support for
+extended derivations, FRW-specific notebook packaging, and independent
+checks. The pipeline is executable via \texttt{wolframscript} and produces
+both notebooks and plain-text logs for reproducibility.
+
+A second dedicated supplementary pipeline (\texttt{Perturbative\_Spectrum\_Study})
+provides the perturbative spectrum analysis (ghost/gradient conditions and dispersion
+relations in tensor/vector/scalar sectors, including scalar mixing), the quadratic
+non-local kernel from second variations of $Q=I_1/I_0$, and second-order boundary
+shape-derivative terms. The pipeline is organized as scripts 00--15 with mandatory
+checks and plain-text logs for reproducibility.
+
+A third dedicated supplementary pipeline (\texttt{Barotropic\_Cosmology\_Study})
+provides minisuperspace FRW checks with barotropic matter.
+The validated block (\texttt{00\_barotropic\_hard\_constraint\_consistency.wl})
+enforces the hard branch $H^2=K_0^2/3$ and solves the lapse channel for $\lambda(t)$,
+with mandatory checks (\texttt{check=True}) recorded in plain-text logs for reproducibility.
+
+A fourth dedicated supplementary pipeline (\texttt{Cosmological\_Eras\_Study})
+provides finite-domain cosmological-era and complete-EOM closure tests.
+For appendix/supplement insertion, it includes two appendix-ready synthesis blocks:
+scripts 05 (radiation/matter IR suppression, era continuity, proxy-equivalence)
+and 10 (hard$\to$soft$\to$robustness in minisuperspace), plus a concise
+section-closure artifact (test 11). Detailed outputs are provided in
+\texttt{summary.md} and \texttt{detailed\_calculations.md}.
+
+\subsection{Formal verification artifact (Lean)}
+
+The Lean formalization used in this work is publicly available and
+version-pinned for reproducibility:
+\begin{itemize}
+\item Repository:
+\href{https://github.com/H1cSuNtDr4C0n3S/GeometricVacuumSelectionArtifact}
+{GitHub repository}
+\item Artifact release used for this manuscript:
+\href{https://github.com/H1cSuNtDr4C0n3S/GeometricVacuumSelectionArtifact/tree/v3.0}
+{\texttt{v3.0} release snapshot}
+\item Archived DOI:
+\href{https://doi.org/10.5281/zenodo.18671983}
+{\texttt{10.5281/zenodo.18671983}}
+\item Continuous integration build:
+\href{https://github.com/H1cSuNtDr4C0n3S/GeometricVacuumSelectionArtifact/actions/workflows/lean_action_ci.yml}
+{CI workflow}
+\end{itemize}
+
+For traceability, the artifact README provides a mapping from
+paper equations to Lean theorems, with assumptions:
+\href{https://github.com/H1cSuNtDr4C0n3S/GeometricVacuumSelectionArtifact/blob/v3.0/README.md}
+{README traceability table}.
+
+\subsection{Scope of formal verification (explicit boundaries)}
+
+For precision, we state explicitly what is and is not currently certified in the
+Lean development associated with this work.
+
+\paragraph{Starting point for $K^2$.}
+The Lean proofs certify the spherical geometric chain up to the closed
+expression $K^2_{\mathrm{general}}$: starting from the metric ansatz, the
+foliation scalar $\Theta=t+\psi(r)$, the unit normal, projectors, and the
+extrinsic-curvature construction, the artifact proves a theorem-level bridge
+from first-principles geometric definitions to the stored coordinate formula.
+On top of that bridge, Lean certifies the Minkowski infrared scaling, the de
+Sitter selection rule, the static sanity check, and a dedicated paper-facing
+Ricci-scalar package for the spherical ansatz. The remaining geometry-side
+boundary is narrower: the current Ricci package is not yet derived from a full
+curvature operator built directly on the existing connection layer.
+
+\paragraph{Causal domain $D_\Theta$.}
+In Lean, the de Sitter and Kottler sectors used by the manuscript include
+theorem-level results beyond proxy families. The current artifact proves
+de Sitter horizon saturation, proxy-to-operational and ambient-path bridges, a
+symmetric Lorentzian static-patch/domain layer, and an explicit split between
+strict Lorentzian domains, boundary-closed apparent-horizon criteria, and the
+broader quasi-local accessibility class that includes redshift-threshold
+prescriptions. What is not yet formalized is the fully general non-symmetric
+Lorentzian definition of mutual causal reachability and a background-independent
+equivalence theorem covering arbitrary spacetimes.
+
+Accordingly, statements of formal certification should be read with the
+following canonical scope:
+\emph{The Lean artifact certifies the spherical geometric $K^2$ bridge,
+the paper-facing Ricci-scalar package, the symmetric de Sitter/Kottler
+causal-domain architecture, and the theorem-level non-FRW variational backbone
+used by the manuscript. It does not yet certify a full curvature-from-connection
+derivation of the Ricci package, nor a fully general non-symmetric Lorentzian
+causal-domain library.}
+
+\noindent\textbf{Reproducibility note.}
+Build verified for artifact release \texttt{v3.0} with Lean \texttt{v4.27.0} /
+mathlib \texttt{a3a10db0e9d66acbebf76c5e6a135066525ac900}; CI reproduces
+\texttt{lake build} on every push.
+
+\begin{sloppypar}
+\paragraph{Variational structure (supplementary).}
+The non-FRW variational backbone of the non-local term is formalized at theorem level in
+Lean: abstract leafwise functionals, exact first-variation ratio and boundary
+formulas, first- and second-order shape-derivative packages, the pure
+$\lambda$ channel, the paper-facing metric and scalar channels, and the
+minisuperspace Noether/Bianchi identity. The supplementary Mathematica pipeline
+(\texttt{Variational\_Derivation}, scripts 00--26) remains complementary for
+long symbolic operator expansions, FRW-specific notebook packaging, and
+independent machine-precision cross-checks.
+\end{sloppypar}
+
+
+\section{Conclusion}
+
+We have presented a scalar-field framework in which the foliation defined
+by the gradient of $\Theta$ is subject to a non-local geometric constraint acting
+leafwise on spacetime hypersurfaces. The constraint fixes the asymptotic value of the normalized
+average of the squared extrinsic curvature in the infrared limit,
+rather than imposing a pointwise condition on the geometry.
+
+While the theory locally reproduces the field equations of General Relativity
+when the foliation aligns with static time coordinates, the asymptotic
+constraint leads to a non-trivial selection of the vacuum structure.
+Asymptotically flat Minkowski spacetime is excluded as a vacuum solution
+because its leafwise average vanishes in the infrared limit (scaling as $R^{-2}$),
+whereas de Sitter spacetime emerges as a consistent asymptotic solution with
+curvature scale fixed by the geometric selection rule
+\begin{equation}
+H^2 = \frac{K_0^2}{3}.
+\end{equation}
+
+Because the constraint is defined as a limit at infinity ($R \to \infty$),
+it acts as a boundary condition on the foliation.
+Local matter distributions and compact objects contribute only at measure-zero
+to the infinite-volume average, ensuring that standard Schwarzschild and
+post-Newtonian physics are fully recovered without introducing unsuppressed
+local modifications or additional forces.
+
+The present framework is intended as a proof-of-principle for vacuum selection
+in the strict infrared regime.
+A complete cosmological implementation requires a finite-domain prescription
+for the causal regions $D_\Theta$.
+An explicit quasi-local class of finite-domain prescriptions, together with a
+black-hole patch stress test across two distinct proxies, is summarized in
+Appendix~\ref{app:finite_domain_bh}.
+The barotropic minisuperspace check clarifies why this is needed:
+under a uniform hard-constrained implementation the homogeneous branch remains de Sitter,
+while matter is absorbed into the leafwise multiplier $\lambda(\Theta)$ rather than
+reopening a standard FRW evolution $H(t)$.
+To address this at proof-of-principle level (without over-claiming a full cosmological model),
+the dedicated supplementary \texttt{Cosmological\_Eras\_Study} pipeline provides:
+(i) finite-domain IR-suppressed radiation/matter behavior with global era continuity and
+proxy-independence (appendix-ready block 00--04), and
+(ii) a soft minisuperspace closure admitting an LCDM-like matter$\to$de Sitter branch,
+robust under broad parameter scans (appendix-ready block 06--09, plus closure test 11).
+
+These results suggest that the observed late-time cosmic acceleration may reflect
+a global geometric property of the spacetime foliation defining the present---a
+resistance to staticity enforced at the quasi-local causal boundary (reducing to
+the cosmological horizon in symmetric de Sitter)---rather than
+requiring the introduction of an additional dynamical dark energy degree of freedom.
+
+
+
+
+
+% BIBLIOGRAFIA
+\sloppy  
+\bibliographystyle{unsrt} % Stile numerico standard [1], [2]...
+\bibliography{refs}       % Chiama il file refs.bib
+
+% ============================
+% Appendix A — Covariant causal-domain variation and boundary terms
+% ============================
+\appendix
+\section{Covariant causal-domain variation and boundary terms}
+\label{app:covariant_variation}
+
+This appendix makes explicit the bulk+boundary variational structure of the
+leafwise non-local functional entering the action \eqref{eq:lag_mult}.
+The key point is that the causal domain on each leaf is geometrically defined
+and therefore varies under field variations. This produces boundary/shape
+terms that can be written covariantly using an indicator function.
+
+\subsection{Covariant representation of leafwise functionals}
+\label{app:covariant_functionals}
+
+Let $\Theta$ be a scalar field with timelike gradient ($X \equiv g^{\mu\nu}\partial_\mu\Theta\partial_\nu\Theta>0$)
+defining the foliation $\Sigma_\theta : \Theta=\theta$ with unit normal
+$u_\mu=\partial_\mu\Theta/\sqrt{X}$ and induced metric $h_{\mu\nu}=g_{\mu\nu}-u_\mu u_\nu$.
+Let $K_{\mu\nu}$ be the extrinsic curvature of $\Sigma_\theta$ and $K^2\equiv K_{\mu\nu}K^{\mu\nu}$.
+
+We define a (possibly trivial) leafwise weight $W$ and introduce the covariant
+leaf measure density
+\begin{equation}
+\mu(x;\theta) \;\equiv\; \sqrt{-g}\, W(x)\, \sqrt{X}\, \delta\!\left(\Theta(x)-\theta\right).
+\label{eq:mu_def}
+\end{equation}
+Using standard $\delta$-function identities for level sets, one has
+\begin{equation}
+\int d^4x\, \mu(x;\theta)\, F(x)
+\;=\;
+\int_{\Sigma_\theta} d^3x\, \sqrt{\gamma}\, W\, F\big|_{\Sigma_\theta}.
+\label{eq:leaf_delta_identity}
+\end{equation}
+
+Let $D_\theta\subset\Sigma_\theta$ denote the (causally defined) integration region on the leaf.
+We represent it by an indicator function $\chi_\theta(x)\in\{0,1\}$ supported on $D_\theta$:
+$\chi_\theta(x)=1$ for $x\in D_\theta$ and $\chi_\theta(x)=0$ otherwise.
+Then the leafwise functionals can be written as
+\begin{align}
+I_0[\theta] &\equiv \int d^4x \,\mu(x;\theta)\,\chi_\theta(x), \label{eq:I0_cov}\\
+I_1[\theta] &\equiv \int d^4x \,\mu(x;\theta)\,\chi_\theta(x)\,K^2(x), \label{eq:I1_cov}\\
+Q[\theta] &\equiv \frac{I_1[\theta]}{I_0[\theta]} \;=\; \langle K^2\rangle_{D_\theta}. \label{eq:Q_def_app}
+\end{align}
+
+\subsection{First variations: bulk and boundary channels}
+\label{app:bulk_boundary_split}
+
+Consider an arbitrary first-order variation of the fields and the domain data,
+\begin{equation}
+\begin{aligned}
+g_{\mu\nu}&\to g_{\mu\nu}+\varepsilon\,\delta g_{\mu\nu},
+\qquad
+\Theta\to \Theta+\varepsilon\,\delta\Theta,
+\\
+\chi_\theta&\to \chi_\theta+\varepsilon\,\delta\chi_\theta,
+\qquad
+K^2\to K^2+\varepsilon\,\delta K^2.
+\end{aligned}
+\end{equation}
+At integrand level, the variations of the covariant densities are exactly
+\begin{align}
+\delta\!\left(\mu\,\chi_\theta\right) &= \chi_\theta\,\delta\mu \;+\; \mu\,\delta\chi_\theta,
+\label{eq:dj0}\\
+\delta\!\left(\mu\,\chi_\theta\,K^2\right) &= \chi_\theta\,K^2\,\delta\mu \;+\; \chi_\theta\,\mu\,\delta K^2 \;+\; \mu\,K^2\,\delta\chi_\theta.
+\label{eq:dj1}
+\end{align}
+Therefore,
+\begin{align}
+\delta I_0 &= \delta I_0^{\rm bulk} + \delta I_0^{\partial D},
+\qquad
+\delta I_0^{\rm bulk} \equiv \int d^4x\,\chi_\theta\,\delta\mu,
+\qquad
+\delta I_0^{\partial D} \equiv \int d^4x\,\mu\,\delta\chi_\theta,
+\label{eq:dI0_split}
+\\
+\delta I_1 &= \delta I_1^{\rm bulk} + \delta I_1^{\partial D},
+\nonumber\\
+&\quad
+\delta I_1^{\rm bulk} \equiv \int d^4x\,\chi_\theta(\,K^2\,\delta\mu+\mu\,\delta K^2\,),
+\quad
+\delta I_1^{\partial D} \equiv \int d^4x\,\mu\,K^2\,\delta\chi_\theta.
+\label{eq:dI1_split}
+\end{align}
+
+The ratio functional satisfies the exact identity
+\begin{equation}
+\delta Q
+=
+\frac{I_0\,\delta I_1 - I_1\,\delta I_0}{I_0^2}.
+\label{eq:deltaQ_exact}
+\end{equation}
+Using the split \eqref{eq:dI0_split}--\eqref{eq:dI1_split}, the boundary contribution is
+\begin{equation}
+\delta Q\big|_{\partial D}
+=
+\frac{I_0\,\delta I_1^{\partial D} - I_1\,\delta I_0^{\partial D}}{I_0^2}.
+\label{eq:deltaQ_boundary_general}
+\end{equation}
+If the domain variation can be parameterized by an infinitesimal displacement
+$\varepsilon\,\xi$ of the boundary $\partial D_\theta$ (shape variation),
+one may write
+\begin{equation}
+\delta I_0^{\partial D} \equiv b_0\,\xi,
+\qquad
+\delta I_1^{\partial D} \equiv b_1\,\xi,
+\label{eq:b0b1_def}
+\end{equation}
+leading to the compact form
+\begin{equation}
+\delta Q\big|_{\partial D}
+=
+\frac{b_1 I_0 - b_0 I_1}{I_0^2}\,\xi.
+\label{eq:boundaryQ_compact}
+\end{equation}
+This is the universal boundary structure in the normalized channel.
+
+\subsection{Shape derivatives from an indicator: first and second order}
+\label{app:shape_derivative}
+
+To make the domain-variation channel explicit, consider a one-parameter family of
+domains defined by a moving radial boundary
+\[
+r = R + \varepsilon\,\rho + \frac{\varepsilon^2}{2}\sigma,
+\]
+encoded by an indicator
+\[
+\chi_\varepsilon(r)=H\!\left(R + \varepsilon\rho + \frac{\varepsilon^2}{2}\sigma - r\right),
+\]
+with $H$ the Heaviside step function. Differentiating distributionally yields
+\begin{equation}
+\delta\chi \equiv \left.\frac{d\chi_\varepsilon}{d\varepsilon}\right|_{\varepsilon=0}
+= \rho\,\delta(R-r),
+\label{eq:dchi_first}
+\end{equation}
+and
+\begin{equation}
+\delta^2\chi \equiv \left.\frac{d^2\chi_\varepsilon}{d\varepsilon^2}\right|_{\varepsilon=0}
+= \sigma\,\delta(R-r) + \rho^2\,\delta'(R-r),
+\label{eq:dchi_second}
+\end{equation}
+where $\delta'$ is the derivative of the Dirac delta with respect to its argument.
+
+Inserting these expressions into the covariant representations
+\eqref{eq:dI0_split}--\eqref{eq:dI1_split} reproduces
+the Leibniz-rule differentiation of integrals with moving boundary, both at first and
+second order. In particular, the second-order boundary contribution is not postulated:
+it follows uniquely from the domain dependence encoded in $\chi_\varepsilon$.
+The identity \eqref{eq:dchi_second} and the resulting second-order boundary
+package are formalized at theorem level in the Lean artifact; the
+supplementary pipeline logs provide an independent analytic reconstruction and
+numerical cross-checks to residuals of order $10^{-12}$.
+
+\subsection{Variation of the non-local leafwise action}
+\label{app:deltaSleaf}
+
+The non-local part of the action can be written as
+\begin{equation}
+S_{\rm NL} = \int d\theta\; \lambda(\theta)\,\Big(I_1[\theta]-K_0^2 I_0[\theta]\Big).
+\label{eq:SNL_app}
+\end{equation}
+Under $\lambda\to\lambda+\varepsilon\eta$ and the field/domain variations above, one finds
+\begin{equation}
+\delta S_{\rm NL}
+=
+\int d\theta\;\Big[
+\eta(\theta)\,\big(I_1-K_0^2 I_0\big)
++
+\lambda(\theta)\,\big(\delta I_1 - K_0^2 \delta I_0\big)
+\Big].
+\label{eq:deltaSNL_app}
+\end{equation}
+The first term enforces the leafwise constraint $I_1-K_0^2 I_0=0$.
+The second term contains the geometric response and splits into bulk and boundary pieces
+according to \eqref{eq:dI0_split}--\eqref{eq:dI1_split}. In particular, the boundary channel
+contributes
+\begin{equation}
+\delta S_{\rm NL}\big|_{\partial D}
+=
+\int d\theta\;\lambda(\theta)\,\big(\delta I_1^{\partial D}-K_0^2\delta I_0^{\partial D}\big),
+\label{eq:deltaSNL_boundary}
+\end{equation}
+with $\delta I_a^{\partial D}$ computable from \eqref{eq:dchi_first} in explicit domain models.
+
+\subsection{Infrared suppression in the normalized channel}
+\label{app:ir_suppression}
+
+Finally, the exact ratio identity \eqref{eq:deltaQ_exact} implies that, for variations
+whose bulk contributions scale extensively with the domain size (schematically
+$\delta I_a=\mathcal{O}(I_0)$), the induced correction in the normalized channel scales as
+\begin{equation}
+\delta Q = \mathcal{O}\!\left(\frac{1}{I_0}\right),
+\label{eq:deltaQ_ir_scaling}
+\end{equation}
+so local modifications to the field equations are parametrically suppressed by the
+infrared volume of the causal domain. This provides a precise underpinning for the
+infrared-dominance arguments used in the main text.
+
+\subsection{Finite-domain prescriptions and black-hole patch stress test}
+\label{app:finite_domain_bh}
+
+To make the finite-domain prescription explicit without tying it to a single
+ansatz, consider a quasi-local \emph{accessibility functional}
+\(\mathcal{A}_\theta(x)\) on each leaf \(\Sigma_\theta\), constructed from
+leafwise geometric data (or from null congruences launched from \(\Sigma_\theta\)).
+For a threshold \(\alpha\), define
+\begin{equation}
+D_\theta(\alpha)
+\equiv
+\{x\in\Sigma_\theta \mid \mathcal{A}_\theta(x)\ge \alpha\}.
+\label{eq:Dtheta_accessibility}
+\end{equation}
+This includes as special cases redshift/lapse thresholds, finite
+reachability-time criteria, and trapped-surface proxies based on local null
+expansions. Crucially, \eqref{eq:Dtheta_accessibility} is finite and quasi-local:
+no global event-horizon construction (hence no teleological input) is required.
+
+In spherical symmetry, \(\mathcal{A}_\theta(x)\to \mathcal{A}(r)\), and
+\(\partial D_\theta\) is determined by the level-set equation
+\(\mathcal{A}(r)=\alpha\), yielding one or two radii
+\(r_{\rm in},r_{\rm out}\) and therefore a finite radial domain
+\begin{equation}
+D_\theta=[r_{\rm in},r_{\rm out}]
+\quad\text{(or }[0,r_{\rm out}]\text{ if only one positive root exists).}
+\label{eq:Dtheta_spherical_general}
+\end{equation}
+The redshift-threshold implementation used in part of the manuscript is thus
+one representative element of a broader quasi-local class.
+
+As a non-trivial stress test, the supplementary
+\texttt{Black\_Hole\_Study} pipeline compares two distinct proxies in a Kottler
+black-hole patch:
+\begin{align}
+D_\theta^{\rm red} &= \{r\mid f(r;M,H)\ge z_2\},\nonumber\\
+D_\theta^{\rm AH}  &= \{r\mid f(r;M,H)\ge 0\},
+\label{eq:proxy_pair_bh}
+\end{align}
+with \(f(r;M,H)=1-2M/r-H^2r^2\). In spherical symmetry,
+\(D_\theta^{\rm AH}\) coincides with the apparent-horizon-type boundary
+criterion.
+
+Using the same normalized channel \(Q=I_1/I_0\), both prescriptions yield the
+same infrared behavior class (\texttt{IR\_SUPPRESSED\_SUBLEADING}):
+\begin{equation}
+\begin{aligned}
+\left[\frac{\delta Q(H/2)}{\delta Q(H)}\right]_{\rm red}
+&= 0.1250473517\ldots,\\
+\left[\frac{\delta Q(H/2)}{\delta Q(H)}\right]_{\rm AH}
+&= 0.1251027240\ldots,
+\end{aligned}
+\label{eq:ratioDelta_two_proxies}
+\end{equation}
+both compatible with \(1/8\), while the relative amplitudes remain subleading
+(\(\epsilon_{\rm ref}\sim 10^{-2}\), \(\epsilon_{1/2}\sim 10^{-3}\text{--}10^{-2}\)).
+Moreover, scanning \(z_2\in\{0.01,0.02,0.05,0.1\}\) leaves the class unchanged
+and keeps \(\delta Q(H/2)/\delta Q(H)\) within
+\([0.124984\ldots,\,0.125092\ldots]\).
+
+Therefore the BH patch does not overturn infrared dominance: near-BH/UV
+contributions are controllable, the outer cosmological part of the finite causal
+domain controls the IR normalization, and the mechanism remains a quasi-local
+consistency selection rather than a teleological dynamics.
+
+\subsection{Cosmological-eras supplementary synthesis (appendix-ready)}
+\label{app:cosmo_eras_appendix_ready}
+
+For convenience, we summarize here the validated appendix-ready outputs of
+the dedicated \texttt{Paper/Cosmological\_Eras\_Study} pipeline.
+
+\begin{table}[H]
+\centering
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llll}
+\hline
+Test & Title & Classification & Check \\
+\hline
+00 & Data baseline consistency & \texttt{STANDARD\_ERA\_HISTORY\_COMPATIBLE} & True \\
+01 & Radiation era IR scaling & \texttt{RADIATION\_ERA\_IR\_SUPPRESSED} & True \\
+02 & Matter era IR scaling & \texttt{MATTER\_ERA\_IR\_SUPPRESSED} & True \\
+03 & Era continuity global channel & \texttt{ERAS\_PIPELINE\_CONTINUITY\_CONFIRMED} & True \\
+04 & Proxy equivalence across eras & \texttt{ERA\_PROXY\_CLASS\_EQUIVALENT\_IR} & True \\
+05 & Aggregate 00--04 & \texttt{PIPELINE\_00\_04\_APPENDIX\_READY} & True \\
+\hline
+\end{tabular}
+}
+\caption{Appendix-ready synthesis for radiation/matter IR suppression, continuity, and proxy-equivalence (\texttt{00--04}, aggregated by \texttt{05}).}
+\label{tab:cosmo_eras_00_04}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llll}
+\hline
+Test & Title & Classification & Check \\
+\hline
+06 & Hard complete-EOM branch search & \texttt{COMPLETE\_EOM\_MATTER\_SELFCONSISTENT\_DS\_BRANCH\_ONLY} & True \\
+07 & Soft-closure evolving branch & \texttt{COMPLETE\_EOM\_SOFT\_CLOSURE\_EVOLVING\_BRANCH\_FOUND} & True \\
+08 & Paper-ready hard-soft bridge & \texttt{PAPER\_READY\_HARD\_SOFT\_EOM\_BRIDGE\_CONFIRMED} & True \\
+09 & Soft-branch robustness scan & \texttt{COMPLETE\_EOM\_SOFT\_BRANCH\_ROBUST\_NOT\_FINE\_TUNED} & True \\
+10 & Aggregate 06--09 & \texttt{PIPELINE\_06\_09\_APPENDIX\_READY} & True \\
+\hline
+\end{tabular}
+}
+\caption{Appendix-ready synthesis for hard$\to$soft$\to$robustness closure (\texttt{06--09}, aggregated by \texttt{10}).}
+\label{tab:cosmo_eras_06_09}
+\end{table}
+
+The section-closure artifact (test 11)
+provides a compact claim checklist (hard consistency, soft evolving branch,
+anti-fine-tuning robustness, and transition-anchor match), all validated with \texttt{check=True}.
+
+\subsection{Second variations of the normalized channel and quadratic kernel}
+\label{app:secondvar}
+
+For the normalized leafwise functional $Q=I_1/I_0$, consider the second-order expansion
+\[
+I_a(\varepsilon)=I_a + \varepsilon\,\delta I_a + \frac{\varepsilon^2}{2}\,\delta^2 I_a,
+\qquad (a=0,1),
+\]
+and define
+\[
+Q(\varepsilon)=\frac{I_1(\varepsilon)}{I_0(\varepsilon)}
+= Q + \varepsilon\,q_1 + \frac{\varepsilon^2}{2}\,q_2 + O(\varepsilon^3).
+\]
+A direct ratio expansion gives the exact identities
+\begin{equation}
+q_1=\frac{I_0\,\delta I_1 - I_1\,\delta I_0}{I_0^2},
+\label{eq:q1_exact}
+\end{equation}
+and
+\begin{equation}
+q_2=\frac{-2\,\delta I_0\,\delta I_1\,I_0 + 2(\delta I_0)^2 I_1
++ I_0\!\left(\delta^2 I_1\,I_0-\delta^2 I_0\,I_1\right)}{I_0^3}.
+\label{eq:q2_exact}
+\end{equation}
+On the constrained branch $I_1 = Q\,I_0$ these simplify to
+\begin{equation}
+q_1=\frac{\delta I_1 - Q\,\delta I_0}{I_0},
+\qquad
+q_2=\frac{\delta^2 I_1 - Q\,\delta^2 I_0}{I_0}
+-\frac{2\,\delta I_0\,(\delta I_1 - Q\,\delta I_0)}{I_0^2}.
+\label{eq:q1q2_branch}
+\end{equation}
+Therefore, for extensive variations $\delta I_a=O(I_0)$ and $\delta^2 I_a=O(I_0)$,
+both $q_1$ and $q_2$ are infrared-suppressed, scaling as $O(1/I_0)$.
+This provides the algebraic backbone needed to construct the quadratic non-local
+kernel used in the supplementary \texttt{Perturbative\_Spectrum\_Study} pipeline.
+
+\section{Barnes--Rivers decomposition and closed-form inversion}
+\label{app:BR}
+
+For an isotropic quadratic operator acting on symmetric rank-2 perturbations, it is
+convenient to decompose the kernel into Barnes--Rivers spin projectors
+\begin{equation}
+\mathcal{O} = c_2 P^{(2)} + c_1 P^{(1)} + c_s P^{(0s)} + c_w P^{(0w)}
++ c_m\!\left(P^{(0sw)}+P^{(0ws)}\right),
+\label{eq:BR_decomp}
+\end{equation}
+where $P^{(2)}$, $P^{(1)}$ project onto the spin-2 and spin-1 subspaces, while the
+spin-0 sector is represented by the coupled block spanned by $P^{(0s)}$, $P^{(0w)}$
+with mixing $c_m$. The scalar-block determinant is
+\begin{equation}
+\det S \equiv c_s c_w - c_m^2.
+\label{eq:BR_detS}
+\end{equation}
+Whenever $c_2\neq 0$, $c_1\neq 0$ and $\det S\neq 0$, the inverse operator exists and
+takes the closed form
+\begin{equation}
+\mathcal{O}^{-1} = \frac{1}{c_2}P^{(2)} + \frac{1}{c_1}P^{(1)}
++ \frac{c_w P^{(0s)} + c_s P^{(0w)}
+- c_m\!\left(P^{(0sw)}+P^{(0ws)}\right)}{c_s c_w - c_m^2}.
+\label{eq:BR_inv}
+\end{equation}
+This decomposition makes explicit that (in the isotropic case) tensor and vector
+channels do not mix with the scalar block, and that stability/invertibility conditions
+reduce to positivity of the relevant coefficients and of $\det S$.
+These identities are formalized at theorem level in the Lean artifact for the
+isotropic case; the supplementary \texttt{Perturbative\_Spectrum\_Study}
+pipeline (projector algebra, script 07, and bilateral inversion including IR
+limits, script 12) remains the source of longer symbolic derivations and
+independent computational checks.
+
+\end{document}

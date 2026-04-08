@@ -1,0 +1,130 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 14.3' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[      3901,        121]
+NotebookOptionsPosition[      3080,        103]
+NotebookOutlinePosition[      3394,        117]
+CellTagsIndexPosition[      3351,        114]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell["00 - DTheta Domain in Schwarzschild-de Sitter", "Title",ExpressionUUID->"ab260156-b966-4607-8b77-503b800ebf71"],
+
+Cell["\<\
+Question zero: define DTheta with an operational redshift cutoff and test \
+unambiguous boundary shape derivative under BH-mass deformation.\
+\>", "Text",ExpressionUUID->"81e7fa3f-67eb-49a5-a46a-2b1d4c03252a"],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{
+   RowBox[{"f", "[", 
+    RowBox[{"r_", ",", "M_", ",", "H_"}], "]"}], ":=", 
+   RowBox[{"1", "-", 
+    FractionBox[
+     RowBox[{"2", " ", "M"}], "r"], "-", 
+    RowBox[{
+     SuperscriptBox["H", "2"], " ", 
+     SuperscriptBox["r", "2"]}]}]}],
+  HoldForm]], "Input",ExpressionUUID->"49dfabe5-1d87-4ccd-8d2a-29bae876e267"],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{
+   RowBox[{"DTheta", "[", 
+    RowBox[{"M_", ",", "H_", ",", "z2_"}], "]"}], "\[Equal]", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"r", ">", "0"}], "|", 
+     RowBox[{
+      RowBox[{"f", "[", 
+       RowBox[{"r", ",", "M", ",", "H"}], "]"}], "\[GreaterEqual]", "z2"}]}], 
+    "}"}]}],
+  HoldForm]], "Input",ExpressionUUID->"f1e25f12-1826-4b39-80af-9e817733900e"],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"rIn", ",", "rOut"}], "}"}], "/.", "\[VeryThinSpace]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{
+      RowBox[{"f", "[", 
+       RowBox[{"r", ",", "M", ",", "H"}], "]"}], "-", "z2"}], "\[Equal]", 
+     "0"}], "&&", 
+    RowBox[{"rIn", "<", "rOut"}]}]}],
+  HoldForm]], "Input",ExpressionUUID->"f59f6663-94c8-46a2-98ef-52d37144a231"],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{
+   RowBox[{"drdM", "[", "r_", "]"}], "\[Equal]", 
+   RowBox[{"-", 
+    FractionBox[
+     RowBox[{
+      SubscriptBox["\[PartialD]", "M"], 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"f", "[", 
+         RowBox[{"r", ",", "M", ",", "H"}], "]"}], "-", "z2"}], ")"}]}], 
+     RowBox[{
+      SubscriptBox["\[PartialD]", "r"], 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"f", "[", 
+         RowBox[{"r", ",", "M", ",", "H"}], "]"}], "-", "z2"}], ")"}]}]]}], "\[Equal]", 
+   FractionBox["r", 
+    RowBox[{"M", "-", 
+     RowBox[{
+      SuperscriptBox["H", "2"], " ", 
+      SuperscriptBox["r", "3"]}]}]]}],
+  HoldForm]], "Input",ExpressionUUID->"8b332980-89cf-494d-8094-0160e8ca0278"],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{"dI0dM", "\[Equal]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"mu", "[", "rOut", "]"}], " ", "drOutdM"}], "-", 
+    RowBox[{
+     RowBox[{"mu", "[", "rIn", "]"}], " ", "drIndM"}]}]}],
+  HoldForm]], "Input",ExpressionUUID->"b58b6876-b282-4fe0-be2d-59fdb4a680d3"]
+},
+FrontEndVersion->"14.3 for Linux x86 (64-bit) (July 8, 2025)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"8d138ad1-bab2-4bba-9d65-a0e38aa1c69f"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[554, 20, 117, 0, 70, "Title",ExpressionUUID->"ab260156-b966-4607-8b77-503b800ebf71"],
+Cell[674, 22, 219, 3, 70, "Text",ExpressionUUID->"81e7fa3f-67eb-49a5-a46a-2b1d4c03252a"],
+Cell[896, 27, 357, 11, 70, "Input",ExpressionUUID->"49dfabe5-1d87-4ccd-8d2a-29bae876e267"],
+Cell[1256, 40, 398, 12, 70, "Input",ExpressionUUID->"f1e25f12-1826-4b39-80af-9e817733900e"],
+Cell[1657, 54, 392, 12, 70, "Input",ExpressionUUID->"f59f6663-94c8-46a2-98ef-52d37144a231"],
+Cell[2052, 68, 729, 23, 70, "Input",ExpressionUUID->"8b332980-89cf-494d-8094-0160e8ca0278"],
+Cell[2784, 93, 292, 8, 70, "Input",ExpressionUUID->"b58b6876-b282-4fe0-be2d-59fdb4a680d3"]
+}
+]
+*)
+
+(* End of internal cache information *)
